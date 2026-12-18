@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Magical Birthday For Zuchy 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --pink: #ff80b5;
+    --deep: #bd397c;
+    --light: #fff0f7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    color: #853c66;
+    background:
+      radial-gradient(circle at 15% 20%, #ffe1ef, transparent 35%),
+      radial-gradient(circle at 85% 80%, #e9d8ff, transparent 35%),
+      linear-gradient(135deg, #fff5fa, #ffe5f1, #f5e6ff);
+}
+
+button { font-family: inherit; }
+
+#effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    animation: heartRise linear forwards;
+    opacity: .75;
+}
+
+@keyframes heartRise {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-115vh) rotate(35deg) scale(1.3); opacity: 0; }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    color: white;
+    text-shadow: 0 0 10px #ff8cbd, 0 0 20px #ff8cbd;
+    animation: twinkle 2s infinite alternate;
+    z-index: 1;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.6) rotate(0); }
+    to { opacity: 1; transform: scale(1.3) rotate(45deg); }
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 65px 18px 100px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.page.active {
+    display: flex;
+    animation: pageEnter .9s ease both;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(30px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h1, h2 { font-family: 'Playfair Display', serif; }
+
+h1 {
+    color: #c34b88;
+    font-size: clamp(32px, 7vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 0 3px 15px #ffc6e0;
+}
+
+h2 {
+    color: #bd5b91;
+    margin-bottom: 15px;
+    font-size: 27px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 10px auto;
+    max-width: 650px;
+}
+
+.glass {
+    width: min(94%, 750px);
+    padding: 35px 25px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    background: rgba(255,255,255,.62);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(198,95,151,.15),
+                inset 0 0 25px rgba(255,255,255,.6);
+}
+
+.tag {
+    display: inline-block;
+    background: #fff;
+    padding: 9px 19px;
+    border-radius: 30px;
+    color: #c34b88;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px #f7c9df;
+}
+
+.main-btn {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    margin: 20px 5px 5px;
+    background: linear-gradient(135deg, #ff9dc8, #db65a3);
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px #e9a0c5;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+.big-heart {
+    font-size: 85px;
+    display: inline-block;
+    animation: heartbeat 1.3s infinite;
+    filter: drop-shadow(0 8px 15px #ef9fc7);
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+/* BUTTERFLIES */
+
+.butterfly {
+    position: fixed;
+    z-index: 3;
+    font-size: 28px;
+    pointer-events: none;
+    animation: butterflyFly 9s ease-in-out infinite alternate;
+}
+
+@keyframes butterflyFly {
+    0% { transform: translate(0,0) rotate(-15deg); }
+    50% { transform: translate(90px,-65px) rotate(15deg); }
+    100% { transform: translate(-40px,30px) rotate(-10deg); }
+}
+
+/* GIFT */
+
+.gift {
+    font-size: 115px;
+    display: inline-block;
+    cursor: pointer;
+    animation: giftBounce 2s infinite;
+    filter: drop-shadow(0 12px 12px #e9a2c8);
+}
+
+@keyframes giftBounce {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-16px) rotate(5deg); }
+}
+
+.gift-message {
+    display: none;
+    margin-top: 20px;
+    animation: pageEnter .8s ease;
+}
+
+.gift-message.show { display: block; }
+
+/* PHOTO GALLERY */
+
+.gallery {
+    width: min(100%, 900px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 25px auto;
+}
+
+.photo-card {
+    background: white;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #eac0d6;
+    transition: .35s;
+}
+
+.photo-card:hover { transform: translateY(-7px) rotate(-1deg); }
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 13px;
+    margin: auto;
+}
+
+.photo-card p { font-size: 14px; padding: 8px; }
+
+/* QUIZ */
+
+.question {
+    text-align: left;
+    padding: 17px;
+    border-radius: 17px;
+    background: #fff2f8;
+    margin: 13px auto;
+    max-width: 550px;
+}
+
+.question p { font-weight: 700; }
+.question label { display: block; padding: 8px; cursor: pointer; }
+
+/* ADVANCED CAKE */
+
+.cake-scene {
+    width: 300px;
+    height: 330px;
+    margin: 20px auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 35px;
+    cursor: pointer;
+}
+
+.cake-plate {
+    position: absolute;
+    bottom: 25px;
+    width: 285px;
+    height: 22px;
+    background: linear-gradient(#fff, #f2b7d5);
+    border-radius: 50%;
+    box-shadow: 0 8px 15px #d68caf;
+}
+
+.cake-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 16px 16px 24px 24px;
+    box-shadow: inset 0 -8px 12px rgba(155,52,105,.12);
+}
+
+.layer-bottom {
+    bottom: 45px;
+    width: 230px;
+    height: 85px;
+    background: linear-gradient(90deg,#f8a5c9,#ffd3e6,#f69bc3);
+}
+
+.layer-middle {
+    bottom: 125px;
+    width: 185px;
+    height: 70px;
+    background: linear-gradient(90deg,#e987b5,#ffd1e5,#e987b5);
+}
+
+.layer-top {
+    bottom: 190px;
+    width: 140px;
+    height: 55px;
+    background: linear-gradient(90deg,#ffbdd9,#fff0f7,#ffb4d4);
+}
+
+.frosting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 22px;
+    background: #fff0f7;
+    border-radius: 50%;
+}
+
+.drip {
+    position: absolute;
+    top: 12px;
+    left: 18%;
+    width: 15px;
+    height: 23px;
+    border-radius: 0 0 12px 12px;
+    background: #fff0f7;
+}
+
+.drip:nth-child(2) { left: 45%; height: 30px; }
+.drip:nth-child(3) { left: 75%; height: 20px; }
+
+.candles {
+    position: absolute;
+    bottom: 243px;
+    display: flex;
+    gap: 22px;
+    z-index: 5;
+}
+
+.candle {
+    width: 12px;
+    height: 49px;
+    border-radius: 5px;
+    background: repeating-linear-gradient(45deg,#fff 0 6px,#ed8ab9 6px 12px);
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    left: -2px;
+    top: -24px;
+    background: radial-gradient(circle at 50% 70%,#fff9b0,#ffac30 60%,#ff6d3c);
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: bottom;
+    animation: flameFlicker .35s infinite alternate;
+    filter: drop-shadow(0 0 10px #ffb22f);
+}
+
+@keyframes flameFlicker {
+    from { transform: rotate(-8deg) scale(.9); }
+    to { transform: rotate(8deg) scale(1.1); }
+}
+
+.cake-decoration {
+    position: absolute;
+    z-index: 4;
+    font-size: 20px;
+}
+
+.deco1 { bottom: 80px; left: 80px; }
+.deco2 { bottom: 80px; right: 80px; }
+.deco3 { bottom: 150px; left: 115px; }
+.deco4 { bottom: 150px; right: 115px; }
+
+.cake-instruction { animation: glow 1.5s infinite alternate; }
+
+@keyframes glow {
+    from { text-shadow: 0 0 4px #ffb3d6; }
+    to { text-shadow: 0 0 18px #ff6eb1; }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 50;
+    pointer-events: none;
+    animation: confettiFall 3.5s linear forwards;
+}
+
+@keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(800deg); opacity: 0; }
+}
+
+.firework {
+    position: fixed;
+    z-index: 49;
+    pointer-events: none;
+    font-size: 30px;
+    animation: firework 1.3s ease-out forwards;
+}
+
+@keyframes firework {
+    0% { transform: scale(.2); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: scale(3) translateY(-40px); opacity: 0; }
+}
+
+/* CUTE LITTLE BIRD CARRYING THE LETTER */
+
+.bird-delivery {
+    position: relative;
+    width: 290px;
+    height: 205px;
+    margin: 20px auto;
+    animation: birdDelivery 3s ease-in-out infinite alternate;
+}
+
+.bird-art {
+    position: absolute;
+    width: 190px;
+    height: 170px;
+    left: 27px;
+    top: 12px;
+    overflow: visible;
+    filter: drop-shadow(0 8px 8px #dca0c2);
+}
+
+.bird-letter {
+    position: absolute;
+    left: 177px;
+    top: 76px;
+    font-size: 42px;
+    cursor: pointer;
+    z-index: 5;
+    filter: drop-shadow(0 5px 5px #d98ab2);
+    animation: letterGlow 1.5s infinite alternate;
+}
+
+.bird-letter:hover { transform: scale(1.2); }
+
+@keyframes birdDelivery {
+    from { transform: translateX(-12px) translateY(5px) rotate(-2deg); }
+    to { transform: translateX(12px) translateY(-13px) rotate(2deg); }
+}
+
+@keyframes letterGlow {
+    from { rotate: -8deg; scale: 1; }
+    to { rotate: 8deg; scale: 1.12; }
+}
+
+/* BOUQUET IN THE FINAL SURPRISE */
+
+.final-bouquet {
+    display: block;
+    width: min(210px, 68%);
+    height: auto;
+    margin: 8px auto 14px;
+    overflow: visible;
+    filter: drop-shadow(0 8px 10px #e9a2c8);
+    animation: bouquetFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes bouquetFloat {
+    from { transform: translateY(2px) rotate(-2deg); }
+    to { transform: translateY(-7px) rotate(2deg); }
+}
+
+.letter {
+    display: none;
+    background: #fff9fc;
+    border: 2px solid #f4bad8;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: left;
+    white-space: pre-line;
+    line-height: 1.9;
+    max-width: 630px;
+    margin: 20px auto;
+    box-shadow: 0 8px 25px #f0b9d6;
+}
+
+.letter.open {
+    display: block;
+    animation: pageEnter .8s ease;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 60;
+    pointer-events: none;
+}
+
+nav button {
+    pointer-events: auto;
+    border: 1px solid white;
+    background: rgba(255,255,255,.85);
+    color: #bc5189;
+    border-radius: 30px;
+    padding: 10px 18px;
+    margin: 0 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #e7b1ce;
+}
+
+@media(max-width:500px) {
+    .glass { padding: 27px 16px; }
+    .cake-scene { transform: scale(.9); margin: 0 auto; }
+    .gallery { grid-template-columns: 1fr; }
+    .photo-card img { max-height: 500px; }
+    .bird-delivery { transform: scale(.9); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="effects"></div>
+
+<div class="butterfly" style="top:12%;left:7%">🦋</div>
+<div class="butterfly" style="top:65%;right:7%;animation-delay:2s">🦋</div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p0">
+    <div class="glass">
+        <div class="tag">A LITTLE SURPRISE FOR MY LOVE</div>
+        <div class="big-heart">💗</div>
+        <h1>A Magical World<br>For Zuchy</h1>
+        <p>Someone special deserves something magical...</p>
+        <p>And this little world was created just for you. 🎀</p>
+        <button class="main-btn" onclick="go(1)">Open Your Surprise JAN ✨</button>
+    </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p1">
+    <div class="glass">
+        <div class="tag">WELCOME TO YOUR FAIRYTALE</div>
+        <h1>Hey Bubloo! 🌷</h1>
+        <p>Welcome to a little universe filled with Love that I have for you.</p>
+        <p>Today, the whole little universe is celebrating YOU!</p>
+        <div class="big-heart">💕</div>
+        <button class="main-btn" onclick="go(2)">Explore My World →</button>
+    </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p2">
+    <div class="glass">
+        <div class="tag">MEMORIES THAT SHINE FOREVER</div>
+        <h1>Mine Beautiful Girl</h1>
+        <p>Every picture holds a tiny piece of happiness in my Heart.</p>
+
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="zuchy1.jpeg" alt="Memory 1">
+                <p>One of my fav 💗</p>
+            </div>
+            <div class="photo-card">
+                <img src="zuchy2.jpeg" alt="Memory 2">
+                <p>AHH ur Smile 🌸</p>
+            </div>
+            <div class="photo-card">
+                <img src="zuchy5.jpeg" alt="Memory 3">
+                <p>Beautiful Eyes 🦋</p>
+            </div>
+            <div class="photo-card">
+                <img src="zuchy3.jpeg" alt="Memory 4">
+                <p>Forever a favourite 🎀</p>
+            </div>
+        </div>
+
+        <button class="main-btn" onclick="go(3)">Next Surprise →</button>
+    </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p3">
+    <div class="glass">
+        <div class="tag">A LITTLE FRIENDSHIP MAGIC</div>
+        <h1>Just A Reminder 💌</h1>
+        <p>Some friendships make life a little brighter.</p>
+        <p>Some people turn ordinary moments into beautiful memories.</p>
+        <p>And I'm really glad our paths crossed, Zuchy. 💕</p>
+        <div class="big-heart">🧸</div>
+        <button class="main-btn" onclick="go(4)">Something Is Waiting →</button>
+    </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p4">
+    <div class="glass">
+        <div class="tag">A MYSTERY GIFT</div>
+        <h1>Something For You! 🎁</h1>
+        <p>There's a little surprise inside this gift box.</p>
+        <div class="gift" onclick="openGift()">🎁</div>
+        <p>Tap the gift to open it!</p>
+
+        <div class="gift-message" id="giftMessage">
+            <h2>Surprise! 💗</h2>
+            <p>Your biggest gift is another year full of opportunities, smiles and beautiful memories!</p>
+            <div style="font-size:45px">🌷✨🦋</div>
+        </div>
+
+        <button class="main-btn" onclick="go(5)">Next →</button>
+    </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p5">
+    <div class="glass">
+        <div class="tag">OUR FRIENDSHIP QUIZ</div>
+        <h1>How Well Do You Know Me? 🧸</h1>
+        <p>Let's see if you remember our little details!</p>
+
+        <div class="question">
+            <p>1. In which month did we become friends?</p>
+            <label><input type="radio" name="q1" value="January"> January</label>
+            <label><input type="radio" name="q1" value="December"> December</label>
+            <label><input type="radio" name="q1" value="June"> June</label>
+        </div>
+
+        <div class="question">
+            <p>2. In which year did our friendship begin?</p>
+            <label><input type="radio" name="q2" value="2022"> 2022</label>
+            <label><input type="radio" name="q2" value="2023"> 2023</label>
+            <label><input type="radio" name="q2" value="2024"> 2024</label>
+        </div>
+
+        <div class="question">
+            <p>3. Who do I like the most?</p>
+            <label><input type="radio" name="q3" value="Zuchy"> Zuchy</label>
+            <label><input type="radio" name="q3" value="Everyone"> Everyone</label>
+            <label><input type="radio" name="q3" value="Myself"> Myself</label>
+        </div>
+
+        <div class="question">
+            <p>4. What is my favourite colour?</p>
+            <label><input type="radio" name="q4" value="Pink"> Pink</label>
+            <label><input type="radio" name="q4" value="Black"> Black</label>
+            <label><input type="radio" name="q4" value="Blue"> Blue</label>
+        </div>
+
+        <div class="question">
+            <p>5. When are you taking me out?</p>
+            <label><input type="radio" name="q5" value="Whenever you say!"> Whenever you say!</label>
+            <label><input type="radio" name="q5" value="Next year"> Next year</label>
+            <label><input type="radio" name="q5" value="Never"> Never</label>
+        </div>
+
+        <button class="main-btn" onclick="checkQuiz()">Check My Answers 💗</button>
+        <h2 id="quizResult"></h2>
+        <button class="main-btn" id="quizNext" style="display:none" onclick="go(6)">Continue →</button>
+    </div>
+</section>
+
+<!-- PAGE 7: CAKE -->
+<section class="page" id="p6">
+    <div class="glass">
+        <div class="tag">THE BIG BIRTHDAY MOMENT</div>
+        <h1>Your Birthday Cake! 🎂</h1>
+        <p class="cake-instruction">Make a wish and Tap the cake! ✨</p>
+
+        <div class="cake-scene" onclick="celebrate()">
+            <div class="cake-plate"></div>
+
+            <div class="cake-layer layer-bottom">
+                <div class="frosting">
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                </div>
+            </div>
+
+            <div class="cake-layer layer-middle">
+                <div class="frosting">
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                </div>
+            </div>
+
+            <div class="cake-layer layer-top">
+                <div class="frosting">
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                </div>
+            </div>
+
+            <div class="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+
+            <div class="cake-decoration deco1">🍓</div>
+            <div class="cake-decoration deco2">🍓</div>
+            <div class="cake-decoration deco3">🌸</div>
+            <div class="cake-decoration deco4">🌸</div>
+        </div>
+
+        <p id="cakeMessage">A beautiful cake for a beautiful birthday! 💗</p>
+        <button class="main-btn" onclick="celebrate()">Celebrate! 🎉</button>
+        <button class="main-btn" onclick="go(7)">Next Surprise →</button>
+    </div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page" id="p7">
+    <div class="glass">
+        <div class="tag">THE MOST SPECIAL DATE</div>
+        <h1>December 18! Officially Your Now 21 yeyyyy 🎀</h1>
+        <div class="big-heart">🎂</div>
+        <h2>HAPPY BIRTHDAY, ZUCHY!</h2>
+        <p>Today is all about you, your happiness, your dreams and your beautiful new year of life.</p>
+        <p>May this birthday bring you countless reasons to smile! 🌷</p>
+        <button class="main-btn" onclick="celebrate()">Make It Beautiful as u're .. Click for more celebrations 🎉</button>
+        <button class="main-btn" onclick="go(8)">Next Surprise →</button>
+    </div>
+</section>
+
+<!-- PAGE 9: BIRD WITH LETTER IN ITS BEAK -->
+<section class="page" id="p8">
+    <div class="glass">
+        <div class="tag">SPECIAL DELIVERY</div>
+        <h1>A Letter Just For You 💌</h1>
+
+        <p>A little bird has flown all the way to bring you a special message...</p>
+
+        <div class="bird-delivery">
+            <svg class="bird-art" viewBox="0 0 220 190" role="img" aria-label="A cute little cream-coloured bird">
+                <path d="M55 111 Q22 94 20 70 Q48 78 66 96" fill="#f7c9a9" stroke="#d99b83" stroke-width="2"/>
+                <path d="M54 119 Q25 119 17 101 Q43 96 64 105" fill="#ffe0c8" stroke="#d99b83" stroke-width="2"/>
+                <path d="M91 147 L88 160 M88 160 L79 164 M88 160 L97 164 M133 145 L135 158 M135 158 L126 163 M135 158 L145 162"
+                      fill="none" stroke="#d98b70" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="111" cy="112" rx="67" ry="48" fill="#fff0df" stroke="#dca98f" stroke-width="2.5"/>
+                <path d="M72 111 Q89 75 128 91 Q151 102 139 130 Q119 151 91 139 Q77 132 72 111Z"
+                      fill="#f6bfd2" stroke="#d98eae" stroke-width="2"/>
+                <path d="M89 117 Q108 101 129 111" fill="none" stroke="#fff1f6" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="151" cy="66" r="39" fill="#fff0df" stroke="#dca98f" stroke-width="2.5"/>
+                <path d="M139 29 Q132 12 145 18 Q151 4 160 22 Q170 12 173 31" fill="#f6bfd2" stroke="#d98eae" stroke-width="2" stroke-linecap="round"/>
+                <path d="M185 68 L207 77 L185 84 Q190 76 185 68Z" fill="#f4b64f" stroke="#d89436" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="164" cy="59" r="4.5" fill="#593b42"/>
+                <circle cx="174" cy="77" r="7" fill="#f4a7bd" opacity=".75"/>
+                <path d="M155 50 Q160 46 165 50" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M49 104 Q37 91 34 82 M54 119 Q39 117 31 111" fill="none" stroke="#dca98f" stroke-width="2" stroke-linecap="round"/>
+                <path d="M106 154 Q112 159 118 154" fill="none" stroke="#e6b69f" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="bird-letter" onclick="openLetter()" title="Open your letter">💌</div>
+        </div>
+
+        <p>Look closely! The bird is carrying a little pink letter in its beak.</p>
+        <p>Tap the letter to open your surprise. 💗</p>
+
+        <div class="letter" id="letter">
+            <h2 style="text-align:center">Happy Birthday, My Zuchy! 💗</h2>
+
+My Dearest Zuchy Bubloo, 💗
+
+Happiest Birthday to the sweetest girl! I hope your special day is as beautiful, lovely and magical as you are.
+
+You deserve all the happiness in the world, endless reasons to smile, and dreams that come true one by one.
+
+I'm so grateful that December brought us together and gave me a friend like you. From our random talks to our funniest moments, every memory with you is precious to me.
+
+I hope this new chapter of your life brings you beautiful surprises, lots of laughter, exciting adventures and countless happy moments.
+
+Never stop being your adorable, crazy and wonderful self. And remember, no matter how many birthdays pass, I hope we keep making silly memories together!
+
+Once again, Happy Birthday, Zuchy Bubloo Sweetheart! 🧸🎀
+
+With lots of love,
+Your Forever Lover Tania 💕
+        </div>
+
+        <button class="main-btn" onclick="go(9)">Continue →</button>
+    </div>
+</section>
+
+<!-- PAGE 10 -->
+<section class="page" id="p9">
+    <div class="glass">
+        <div class="tag">ONE LAST LITTLE THING</div>
+        <h1>Keep Shining, Zuchy! ✨</h1>
+        <p>May your days be as colourful as a garden, as magical as a fairytale and as lovely as your smile.</p>
+        <div style="font-size:65px;margin:20px">🌸🦋💗🌷</div>
+        <button class="main-btn" onclick="go(10)">Final Surprise →</button>
+    </div>
+</section>
+
+<!-- PAGE 11: FINAL SURPRISE WITH BOUQUET -->
+<section class="page" id="p10">
+    <div class="glass">
+        <div class="tag">MADE ESPECIALLY FOR YOU</div>
+
+        <div class="big-heart">💖</div>
+        <h1>Happy Birthday<br>Bubloo!</h1>
+
+        <!-- BOUQUET ONLY ON THIS LAST PAGE -->
+        <svg class="final-bouquet" viewBox="0 0 260 220" role="img" aria-label="A pink bouquet of flowers">
+            <path d="M55 104 Q130 130 205 104 L174 207 Q130 224 86 207Z"
+                  fill="#f7c4d9" stroke="#d98eae" stroke-width="2"/>
+            <path d="M70 111 L130 208 L190 111"
+                  fill="none" stroke="#fff0f7" stroke-width="5" opacity=".9"/>
+
+            <g fill="none" stroke="#6f9b69" stroke-width="5" stroke-linecap="round">
+                <path d="M130 175 Q103 115 65 66"/>
+                <path d="M130 175 Q120 104 117 45"/>
+                <path d="M130 175 Q150 105 190 65"/>
+                <path d="M130 175 Q87 125 93 83"/>
+                <path d="M130 175 Q170 120 164 87"/>
+            </g>
+
+            <g fill="#8fbd86" stroke="#67966b" stroke-width="1.5">
+                <path d="M91 137 Q55 125 65 101 Q92 105 91 137Z"/>
+                <path d="M155 139 Q190 119 185 99 Q157 111 155 139Z"/>
+                <path d="M111 151 Q80 151 79 132 Q105 127 111 151Z"/>
+            </g>
+
+            <g>
+                <g transform="translate(65 62)">
+                    <circle r="11" fill="#ffd166"/>
+                    <g fill="#f48fb1">
+                        <ellipse cy="-13" rx="9" ry="14"/>
+                        <ellipse cy="13" rx="9" ry="14"/>
+                        <ellipse cx="-13" rx="14" ry="9"/>
+                        <ellipse cx="13" rx="14" ry="9"/>
+                    </g>
+                    <circle r="7" fill="#ffd166"/>
+                </g>
+
+                <g transform="translate(117 42)">
+                    <g fill="#e99ac0">
+                        <ellipse cy="-14" rx="10" ry="15"/>
+                        <ellipse cy="14" rx="10" ry="15"/>
+                        <ellipse cx="-14" rx="15" ry="10"/>
+                        <ellipse cx="14" rx="15" ry="10"/>
+                    </g>
+                    <circle r="8" fill="#ffe08a"/>
+                </g>
+
+                <g transform="translate(190 62)">
+                    <g fill="#f7a8c8">
+                        <ellipse cy="-13" rx="9" ry="14"/>
+                        <ellipse cy="13" rx="9" ry="14"/>
+                        <ellipse cx="-13" rx="14" ry="9"/>
+                        <ellipse cx="13" rx="14" ry="9"/>
+                    </g>
+                    <circle r="7" fill="#ffd166"/>
+                </g>
+
+                <g transform="translate(93 82)">
+                    <g fill="#d9b4f0">
+                        <ellipse cy="-11" rx="8" ry="12"/>
+                        <ellipse cy="11" rx="8" ry="12"/>
+                        <ellipse cx="-11" rx="12" ry="8"/>
+                        <ellipse cx="11" rx="12" ry="8"/>
+                    </g>
+                    <circle r="6" fill="#ffe08a"/>
+                </g>
+
+                <g transform="translate(164 86)">
+                    <g fill="#ffcadf">
+                        <ellipse cy="-11" rx="8" ry="12"/>
+                        <ellipse cy="11" rx="8" ry="12"/>
+                        <ellipse cx="-11" rx="12" ry="8"/>
+                        <ellipse cx="11" rx="12" ry="8"/>
+                    </g>
+                    <circle r="6" fill="#ffe08a"/>
+                </g>
+            </g>
+
+            <path d="M108 164 Q130 151 152 164 Q143 184 130 176 Q117 184 108 164Z"
+                  fill="#d95f99" stroke="#bd397c" stroke-width="2"/>
+            <circle cx="130" cy="166" r="7" fill="#ffdeeb" stroke="#bd397c" stroke-width="1.5"/>
+            <path d="M125 174 L112 197 L130 190 L145 199 L136 174"
+                  fill="#e889b2" stroke="#bd397c" stroke-width="1.5"/>
+        </svg>
+
+        <p>Thank you for being a part of my little world.</p>
+        <h2>Stay Magical. Stay Happy. 🌷</h2>
+        <p>With love, Your Forever Lover Tania 💕</p>
+
+        <button class="main-btn" onclick="celebrate()">One More Celebration! 🎉</button>
+        <button class="main-btn" onclick="go(0)">Experience Again ↻</button>
+    </div>
+</section>
+
+<nav>
+    <button onclick="go(current - 1)">← Back</button>
+    <button onclick="go(current + 1)">Next →</button>
+</nav>
+
+<script>
+let current = 0;
+const totalPages = 11;
+
+function go(page) {
+    if (page < 0 || page >= totalPages) return;
+
+    document.querySelectorAll(".page").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    document.getElementById("p" + page).classList.add("active");
+    current = page;
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+/* FLOATING HEARTS */
+
+function makeHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const symbols = ["💗", "💕", "💖", "💞", "♥", "🌸"];
+    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.getElementById("effects").appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(makeHeart, 450);
+
+/* SPARKLES */
+
+function makeSparkles() {
+    for (let i = 0; i < 18; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.textContent = "✦";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(s);
+    }
+}
+
+makeSparkles();
+
+/* GIFT */
+
+function openGift() {
+    document.getElementById("giftMessage").classList.add("show");
+    confettiBurst();
+}
+
+/* QUIZ */
+
+function checkQuiz() {
+    const answers = {
+        q1: "December",
+        q2: "2023",
+        q3: "Zuchy",
+        q4: "Black",
+        q5: "Whenever you say!"
+    };
+
+    let score = 0;
+    let unanswered = false;
+
+    for (const q in answers) {
+        const selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered = true;
+        } else if (selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+    const next = document.getElementById("quizNext");
+
+    if (unanswered) {
+        result.textContent = "Answer all the questions first! 💗";
+        next.style.display = "none";
+        return;
+    }
+
+    result.textContent = score + " / 5 — " +
+        (score === 5
+            ? "Perfect! You know our friendship so well! 🥹"
+            : "A sweet little friendship quiz! 💕");
+
+    next.style.display = "inline-block";
+    confettiBurst();
+}
+
+/* CONFETTI */
+
+function confettiBurst() {
+    const symbols = ["💗", "✨", "🎉", "🌸", "🎀", "⭐"];
+
+    for (let i = 0; i < 75; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.fontSize = (12 + Math.random() * 20) + "px";
+        c.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
+    }
+}
+
+/* BIRTHDAY CELEBRATION */
+
+function celebrate() {
+    confettiBurst();
+
+    const message = document.getElementById("cakeMessage");
+
+    if (message) {
+        message.textContent =
+            "HAPPY BIRTHDAY, ZUCHY! 🎉💗 Make a beautiful wish!";
+    }
+
+    for (let i = 0; i < 12; i++) {
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.textContent = ["✨", "🎆", "💖", "🌟"][i % 4];
+        f.style.left = (10 + Math.random() * 80) + "vw";
+        f.style.top = (10 + Math.random() * 60) + "vh";
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+    }
+}
+
+/* OPEN BIRD'S LETTER */
+
+function openLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.toggle("open");
+    confettiBurst();
+}
+</script>
+
+</body>
+</html>
+
+
